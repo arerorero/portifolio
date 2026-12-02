@@ -1,0 +1,23 @@
+{
+  "name": "portifolio-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning --watch src/index.js",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/index.js",
+    "admin": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/set-admin.js",
+    "killadm": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/kill-admin.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/multipart": "^9.0.3",
+    "@fastify/rate-limit": "^10.2.2",
+    "@fastify/static": "^11.0.0",
+    "adm-zip": "^0.6.1",
+    "bcryptjs": "^3.0.2",
+    "fastify": "^5.3.2"
+  }
+}

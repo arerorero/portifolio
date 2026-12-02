@@ -1,0 +1,187 @@
+/* Paleta "Nobreza vampira" (bíblia, seção 7.1) */
+:root {
+  --bg: #0d0b12;
+  --surface: #17121f;
+  --border: #2e2338;
+  --action: #9e1b3f;
+  --action-hover: #b8234b;
+  --support: #6b3fa0;
+  --gold: #d4af37;
+  --text: #ede8f4;
+  --muted: #9c92ac;
+  --danger: #e05a76;
+
+  --font-title: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --radius: 10px;
+  --gutter: 16px;
+  --max: 1120px;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Botões: o vinho é a cor da ação */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--action);
+  color: var(--text);
+  font: 600 15px/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover {
+  background: var(--action-hover);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+}
+.btn-ghost:hover {
+  background: var(--surface);
+  border-color: var(--support);
+}
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-danger:hover {
+  background: rgba(224, 90, 118, 0.12);
+}
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* Tags e destaques secundários: roxo */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(107, 63, 160, 0.22);
+  border: 1px solid rgba(107, 63, 160, 0.55);
+  color: #d6c6ee;
+  font-size: 13px;
+}
+
+/* Formulários do painel */
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field label,
+.label {
+  font-weight: 600;
+  font-size: 15px;
+}
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 var(--font-body);
+}
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--support);
+  box-shadow: 0 0 0 3px rgba(107, 63, 160, 0.3);
+}
+.textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+.error {
+  font-size: 14px;
+  color: var(--danger);
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
