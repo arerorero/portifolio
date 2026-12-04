@@ -21,6 +21,9 @@ const form = reactive({
   titulo: '',
   resumo: '',
   descricao: '',
+  titulo_en: '',
+  resumo_en: '',
+  descricao_en: '',
   tipo: 'site' as ProjectInput['tipo'],
   estado: 'selado' as ProjectInput['estado'],
   tecnologias: '',
@@ -50,6 +53,9 @@ function fill(p: AdminProject) {
     titulo: p.titulo,
     resumo: p.resumo,
     descricao: p.descricao,
+    titulo_en: p.titulo_en,
+    resumo_en: p.resumo_en,
+    descricao_en: p.descricao_en,
     tipo: p.tipo,
     estado: p.estado,
     tecnologias: p.tecnologias.join(', '),
@@ -110,6 +116,9 @@ function toInput(): ProjectInput {
     titulo: form.titulo,
     resumo: form.resumo,
     descricao: form.descricao,
+    titulo_en: form.titulo_en,
+    resumo_en: form.resumo_en,
+    descricao_en: form.descricao_en,
     tipo: form.tipo,
     estado: form.estado,
     tecnologias: form.tecnologias
@@ -276,6 +285,27 @@ const buildDate = computed(() => {
         <p v-if="errors.descricao" class="error">{{ errors.descricao }}</p>
         <p v-else class="hint">Corpo da página do projeto. Deixe uma linha em branco entre parágrafos.</p>
       </div>
+
+      <!-- RF-24: versão em inglês. Campo vazio mostra o texto em português no site em EN. -->
+      <fieldset class="field english">
+        <legend class="label">Inglês (opcional)</legend>
+        <p class="hint">Aparece quando o visitante escolhe EN. O que ficar vazio usa o texto em português.</p>
+        <div class="field">
+          <label for="titulo_en">Título em inglês</label>
+          <input id="titulo_en" v-model="form.titulo_en" class="input" maxlength="120" lang="en" />
+          <p v-if="errors.titulo_en" class="error">{{ errors.titulo_en }}</p>
+        </div>
+        <div class="field">
+          <label for="resumo_en">Resumo em inglês</label>
+          <input id="resumo_en" v-model="form.resumo_en" class="input" maxlength="240" lang="en" />
+          <p v-if="errors.resumo_en" class="error">{{ errors.resumo_en }}</p>
+        </div>
+        <div class="field">
+          <label for="descricao_en">Descrição em inglês</label>
+          <textarea id="descricao_en" v-model="form.descricao_en" class="textarea" lang="en" />
+          <p v-if="errors.descricao_en" class="error">{{ errors.descricao_en }}</p>
+        </div>
+      </fieldset>
 
       <div class="field">
         <label for="tecnologias">Tecnologias</label>
@@ -455,6 +485,19 @@ legend {
 .links {
   display: grid;
   gap: 10px;
+}
+.english {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+.english legend {
+  padding: 0 6px;
+}
+.english .hint {
+  margin: -6px 0 0;
 }
 .link-row {
   display: grid;

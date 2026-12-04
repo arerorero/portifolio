@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '../../api'
+import logo from '../../assets/brand/logo-transparent.svg'
 
 const router = useRouter()
 const route = useRoute()
@@ -30,7 +31,7 @@ async function submit() {
 <template>
   <main class="login">
     <form class="panel box" @submit.prevent="submit">
-      <div class="rune" aria-hidden="true">ᛉ</div>
+      <img :src="logo" alt="" width="64" height="64" class="logo" />
       <h1>Painel</h1>
       <div class="field">
         <label for="usuario">Usuário</label>
@@ -61,11 +62,8 @@ async function submit() {
   gap: 18px;
   padding: 32px 24px;
 }
-.rune {
-  text-align: center;
-  font-size: 40px;
-  color: var(--gold);
-  line-height: 1;
+.logo {
+  justify-self: center;
 }
 h1 {
   text-align: center;

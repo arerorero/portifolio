@@ -42,4 +42,11 @@ db.exec(`
   );
 `)
 
+// Migrações: colunas adicionadas depois da primeira versão do banco.
+const projectColumns = new Set(db.prepare('PRAGMA table_info(projects)').all().map((c) => c.name))
+for (const column of ['titulo_en', 'resumo_en', 'descricao_en']) {
+  // RF-24 (bíblia v0.4)
+  if (!projectColumns.has(column)) db.exec(`ALTER TABLE projects ADD COLUMN ${column} TEXT NOT NULL DEFAULT ''`)
+}
+
 export const now = () => new Date().toISOString()

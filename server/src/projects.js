@@ -11,6 +11,9 @@ function fromRow(row) {
     titulo: row.titulo,
     resumo: row.resumo,
     descricao: row.descricao,
+    titulo_en: row.titulo_en,
+    resumo_en: row.resumo_en,
+    descricao_en: row.descricao_en,
     tipo: row.tipo,
     estado: row.estado,
     capa: row.capa,
@@ -90,6 +93,10 @@ export function validateProjectInput(body, id = null) {
     titulo: cleanText(body.titulo, 'titulo', { max: 120, required: true }),
     resumo: cleanText(body.resumo, 'resumo', { max: 240 }),
     descricao: cleanText(body.descricao, 'descricao', { max: 20000 }),
+    // RF-24: versão em inglês opcional
+    titulo_en: cleanText(body.titulo_en, 'titulo_en', { max: 120 }),
+    resumo_en: cleanText(body.resumo_en, 'resumo_en', { max: 240 }),
+    descricao_en: cleanText(body.descricao_en, 'descricao_en', { max: 20000 }),
     tipo,
     estado,
     tecnologias: techs,
@@ -113,14 +120,18 @@ export function createProject(input) {
   const stamp = now()
   const result = db
     .prepare(
-      `INSERT INTO projects (slug, titulo, resumo, descricao, tipo, estado, tecnologias, links, criado_em, atualizado_em)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO projects (slug, titulo, resumo, descricao, titulo_en, resumo_en, descricao_en,
+         tipo, estado, tecnologias, links, criado_em, atualizado_em)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       input.slug,
       input.titulo,
       input.resumo,
       input.descricao,
+      input.titulo_en,
+      input.resumo_en,
+      input.descricao_en,
       input.tipo,
       input.estado,
       JSON.stringify(input.tecnologias),
@@ -133,13 +144,16 @@ export function createProject(input) {
 
 export function updateProject(id, input) {
   db.prepare(
-    `UPDATE projects SET slug = ?, titulo = ?, resumo = ?, descricao = ?, tipo = ?, estado = ?,
-       tecnologias = ?, links = ?, atualizado_em = ? WHERE id = ?`,
+    `UPDATE projects SET slug = ?, titulo = ?, resumo = ?, descricao = ?, titulo_en = ?, resumo_en = ?,
+       descricao_en = ?, tipo = ?, estado = ?, tecnologias = ?, links = ?, atualizado_em = ? WHERE id = ?`,
   ).run(
     input.slug,
     input.titulo,
     input.resumo,
     input.descricao,
+    input.titulo_en,
+    input.resumo_en,
+    input.descricao_en,
     input.tipo,
     input.estado,
     JSON.stringify(input.tecnologias),
@@ -190,6 +204,9 @@ export function toPublic(project, projectUrlTemplate) {
     titulo: project.titulo,
     resumo: project.resumo,
     descricao: project.descricao,
+    titulo_en: project.titulo_en,
+    resumo_en: project.resumo_en,
+    descricao_en: project.descricao_en,
     tipo: project.tipo,
     estado: project.estado,
     capa: project.capa,

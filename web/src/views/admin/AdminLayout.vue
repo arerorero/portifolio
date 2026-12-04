@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { api } from '../../api'
+import logo from '../../assets/brand/logo-transparent.svg'
 
 const router = useRouter()
 
@@ -13,7 +14,10 @@ async function logout() {
 <template>
   <header class="admin-header">
     <div class="container bar">
-      <RouterLink :to="{ name: 'admin' }" class="brand">ᛉ Painel</RouterLink>
+      <RouterLink :to="{ name: 'admin' }" class="brand">
+        <img :src="logo" alt="" width="26" height="26" />
+        Painel
+      </RouterLink>
       <nav class="nav">
         <a href="/" target="_blank" rel="noopener" class="muted link">Ver site ↗</a>
         <button class="btn btn-ghost btn-sm" type="button" @click="logout">Sair</button>
@@ -37,6 +41,9 @@ async function logout() {
   justify-content: space-between;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-title);
   font-weight: 700;
   letter-spacing: 0.06em;

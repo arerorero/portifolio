@@ -1,9 +1,15 @@
 # Portfolio Bible
 
 Site-portfólio do Filippo · arerorero.com
-Versão 0.3 · decisões fechadas em 02/12/2026 (a v0.2 é de 27/11/2026)
+Versão 0.4 · decisões fechadas em 04/12/2026 (v0.3: 02/12/2026 · v0.2: 27/11/2026)
 
 > **Regra da bíblia:** tudo que está aqui foi decidido. O que ainda não foi decidido fica na seção 9 (Em aberto). Feature nova só entra no código depois de entrar aqui.
+
+## Mudanças da v0.4
+
+- Seletor de idioma PT/EN no site público (RF-23, RF-24).
+- Campos em inglês no projeto: `titulo_en`, `resumo_en`, `descricao_en` (seção 6.1).
+- Identidade: o nome exibido no site é "arerorero" e a aba do navegador é "arerorero's" (seção 1.1).
 
 ## Mudanças da v0.3
 
@@ -21,6 +27,8 @@ Site-portfólio para acompanhar o currículo. Tem uma breve introdução sobre o
 - **Tom:** gamer/nerd na medida, com estética vampiresca.
 - **Cores:** escuras, sanguíneas, com roxo e dourado (paleta "Nobreza vampira", seção 7).
 - **Títulos:** tipografia gótica.
+- **Nome no site:** "arerorero" ao lado do logo; a aba do navegador mostra "arerorero's".
+- **Logo:** `web/src/assets/brand/` (`logo-transparent.svg` no site e na aba; `logo-round.svg` reservado).
 
 ## 2. Rotas e domínios
 
@@ -73,6 +81,8 @@ Must = obrigatório na v1 · Should = entra logo depois · Could = se der tempo.
 | RF-08 | Página de projeto selado com a mensagem "Este projeto está selado. Volte mais tarde." | Must | Aparece em `/{slug}` e no subdomínio de projeto selado. |
 | RF-09 | Página 404 para slug ou subdomínio inexistente. | Must | Rota inválida mostra a 404 do site. |
 | RF-10 | Easter egg: detectar o Konami code (↑↑↓↓←→←→BA). | Should | O código é detectado e chama uma função vazia. O efeito fica em aberto. |
+| RF-23 | Seletor de idioma PT/EN no cabeçalho do site público. Na primeira visita, segue o idioma do navegador (português → PT, qualquer outro → EN). A escolha manual fica salva no navegador da pessoa. | Must | Trocar o idioma troca todos os textos fixos na hora, sem recarregar. |
+| RF-24 | Conteúdo dos projetos em PT e EN: título, resumo e descrição têm versão em inglês opcional. | Must | Em EN, campo em inglês vazio mostra o texto em português. |
 
 ### Painel `/pippo`
 
@@ -142,6 +152,7 @@ Must = obrigatório na v1 · Should = entra logo depois · Could = se der tempo.
 | links | objeto opcional | github, download, loja |
 | build_atual | caminho | Só para tipo site |
 | build_anterior | caminho | Para o "Voltar versão" (RF-18) |
+| titulo_en / resumo_en / descricao_en | texto | Versão em inglês, opcional (RF-24) |
 | criado_em / atualizado_em | data | |
 
 ### 6.2 Admin
@@ -194,7 +205,7 @@ Regra: o vinho é a cor da ação, o roxo é a cor de apoio e o dourado aparece 
 - Registrar o domínio `arerorero.com` (o Filippo vai registrar).
 - Quais projetos entram no lançamento (o Filippo cadastra pelo painel depois).
 
-## 10. Decisões técnicas (v0.3)
+## 10. Decisões técnicas
 
 ### 10.1 Stack
 
@@ -216,3 +227,9 @@ Os subdomínios dos projetos funcionam como `{slug}.localhost:3000`, que resolve
 ### 10.4 Layout da home
 
 Introdução e aba de projetos ficam na mesma página: a introdução ocupa a primeira tela e os projetos vêm logo abaixo.
+
+### 10.5 Idiomas
+
+- O painel `/pippo` fica só em português.
+- As páginas de selado e 404 dos subdomínios seguem o idioma do navegador (cabeçalho `Accept-Language`).
+- Os textos fixos ficam em `web/src/i18n.ts`, sem biblioteca externa.

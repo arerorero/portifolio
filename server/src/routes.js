@@ -57,7 +57,7 @@ export async function publicRoutes(app) {
       ativos: projects.filter((p) => p.estado === 'ativo').length,
       total: projects.length,
       projects: projects.map((p) => {
-        const { descricao, galeria, ...card } = toPublic(p, config.projectUrlTemplate)
+        const { descricao, descricao_en, galeria, ...card } = toPublic(p, config.projectUrlTemplate)
         return card
       }),
     }
@@ -67,7 +67,9 @@ export async function publicRoutes(app) {
   app.get('/api/projects/:slug', async (request, reply) => {
     const project = getProjectBySlug(request.params.slug)
     if (!project) return reply.code(404).send({ error: 'Projeto não encontrado.' })
-    if (project.estado === 'selado') return { slug: project.slug, titulo: project.titulo, estado: 'selado' }
+    if (project.estado === 'selado') {
+      return { slug: project.slug, titulo: project.titulo, titulo_en: project.titulo_en, estado: 'selado' }
+    }
     return toPublic(project, config.projectUrlTemplate)
   })
 }

@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { localized, t } from '../i18n'
 import type { ProjectCard } from '../types'
 
 const props = defineProps<{ project: ProjectCard }>()
 const sealed = computed(() => props.project.estado === 'selado')
+const titulo = computed(() => localized(props.project, 'titulo'))
+const resumo = computed(() => localized(props.project, 'resumo'))
 </script>
 
 <template>
   <RouterLink :to="`/${project.slug}`" class="card" :class="{ sealed }">
     <div class="cover">
-      <img v-if="project.capa" :src="project.capa" :alt="`Capa de ${project.titulo}`" loading="lazy" />
+      <img v-if="project.capa" :src="project.capa" :alt="t('card.coverAlt', { titulo })" loading="lazy" />
       <div v-else class="cover-empty" aria-hidden="true">ᛟ</div>
 
       <!-- RF-04: selo dourado sobre a capa escurecida -->
@@ -24,11 +27,11 @@ const sealed = computed(() => props.project.estado === 'selado')
 
     <div class="body">
       <div class="title-row">
-        <h3>{{ project.titulo }}</h3>
-        <span v-if="sealed" class="state">Selado</span>
-        <span v-else-if="project.tipo === 'site'" class="kind">Site</span>
+        <h3>{{ titulo }}</h3>
+        <span v-if="sealed" class="state">{{ t('card.sealed') }}</span>
+        <span v-else-if="project.tipo === 'site'" class="kind">{{ t('card.site') }}</span>
       </div>
-      <p v-if="project.resumo" class="resumo">{{ project.resumo }}</p>
+      <p v-if="resumo" class="resumo">{{ resumo }}</p>
       <ul v-if="project.tecnologias.length" class="tags">
         <li v-for="tech in project.tecnologias" :key="tech" class="tag">{{ tech }}</li>
       </ul>

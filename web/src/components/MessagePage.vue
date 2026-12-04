@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { t } from '../i18n'
+
 defineProps<{ rune: string; title: string; message: string }>()
 </script>
 
@@ -8,7 +10,7 @@ defineProps<{ rune: string; title: string; message: string }>()
       <div class="rune" aria-hidden="true">{{ rune }}</div>
       <h1>{{ title }}</h1>
       <p>{{ message }}</p>
-      <RouterLink to="/" class="btn">Voltar ao portfólio</RouterLink>
+      <RouterLink to="/" class="btn">{{ t('message.back') }}</RouterLink>
     </div>
   </section>
 </template>

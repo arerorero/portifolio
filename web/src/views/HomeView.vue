@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { api } from '../api'
 import ProjectCard from '../components/ProjectCard.vue'
 import SiteHeader from '../components/SiteHeader.vue'
+import { t } from '../i18n'
 import type { ProjectList } from '../types'
 
 const list = ref<ProjectList | null>(null)
@@ -12,7 +13,7 @@ onMounted(async () => {
   try {
     list.value = await api.projects()
   } catch {
-    error.value = 'Não foi possível carregar os projetos agora.'
+    error.value = 'load'
   }
 })
 </script>
@@ -24,17 +25,14 @@ onMounted(async () => {
     <!-- RF-01: introdução visível sem rolar. Edite o texto aqui. -->
     <section class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow">Desenvolvedor · Portfólio</p>
-        <h1>Olá, eu sou o <span class="name">Filippo</span></h1>
-        <p class="intro">
-          Crio sites e ferramentas para a web, de calculadoras para jogos a temas de ícones. Aqui ficam os projetos
-          que já saíram da cripta: alguns rodam de verdade, outros ainda estão selados.
-        </p>
+        <p class="eyebrow">arerorero</p>
+        <h1>{{ t('home.title') }} <span class="name">Filippo</span></h1>
+        <p class="intro">{{ t('home.intro') }}</p>
         <div class="actions">
-          <a href="#projetos" class="btn">Ver projetos</a>
+          <a href="#projetos" class="btn">{{ t('home.cta') }}</a>
         </div>
       </div>
-      <a href="#projetos" class="scroll-hint" aria-label="Ir para os projetos">
+      <a href="#projetos" class="scroll-hint" :aria-label="t('home.scroll')">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" />
         </svg>
@@ -45,17 +43,15 @@ onMounted(async () => {
     <section id="projetos" class="projects">
       <div class="container">
         <div class="projects-head">
-          <h2>Projetos</h2>
-          <p v-if="list" class="counter" :aria-label="`${list.ativos} de ${list.total} projetos desbloqueados`">
+          <h2>{{ t('home.projects') }}</h2>
+          <p v-if="list" class="counter" :aria-label="t('home.unlockedAria', { ativos: list.ativos, total: list.total })">
             <span class="counter-icon" aria-hidden="true">◆</span>
-            <strong>{{ list.ativos }}/{{ list.total }}</strong> desbloqueados
+            <strong>{{ list.ativos }}/{{ list.total }}</strong> {{ t('home.unlocked') }}
           </p>
         </div>
 
-        <p v-if="error" class="error">{{ error }}</p>
-        <p v-else-if="list && list.total === 0" class="empty muted">
-          A cripta ainda está vazia. Os primeiros projetos chegam em breve.
-        </p>
+        <p v-if="error" class="error">{{ t('home.loadError') }}</p>
+        <p v-else-if="list && list.total === 0" class="empty muted">{{ t('home.empty') }}</p>
         <div v-else-if="list" class="grid">
           <ProjectCard v-for="project in list.projects" :key="project.slug" :project="project" />
         </div>

@@ -4,9 +4,9 @@
 const escapeHtml = (text) =>
   String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
-function page({ title, heading, message, mainUrl, rune }) {
+function page({ lang, title, heading, message, back, mainUrl, rune }) {
   return `<!doctype html>
-<html lang="pt-BR">
+<html lang="${lang === 'pt' ? 'pt-BR' : 'en'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,26 +35,53 @@ function page({ title, heading, message, mainUrl, rune }) {
   <div class="rune" aria-hidden="true">${rune}</div>
   <h1>${escapeHtml(heading)}</h1>
   <p>${escapeHtml(message)}</p>
-  <a href="${escapeHtml(mainUrl)}">Voltar ao portfólio</a>
+  <a href="${escapeHtml(mainUrl)}">${escapeHtml(back)}</a>
 </main>
 </body>
 </html>`
 }
 
-export const sealedPage = (mainUrl) =>
+const TEXT = {
+  pt: {
+    back: 'Voltar ao portfólio',
+    sealedTitle: 'Projeto selado',
+    sealedMessage: 'Este projeto está selado. Volte mais tarde.',
+    notFoundTitle: 'Página não encontrada',
+    notFoundMessage: 'Nada vive neste endereço. Talvez nunca tenha vivido.',
+  },
+  en: {
+    back: 'Back to the portfolio',
+    sealedTitle: 'Sealed project',
+    sealedMessage: 'This project is sealed. Come back later.',
+    notFoundTitle: 'Page not found',
+    notFoundMessage: 'Nothing lives at this address. Maybe nothing ever did.',
+  },
+}
+
+/** Seção 10.5: português para navegador em português, inglês para o resto. */
+export function langFromHeader(acceptLanguage) {
+  const first = String(acceptLanguage ?? '').split(',')[0].trim().toLowerCase()
+  return first.startsWith('pt') ? 'pt' : 'en'
+}
+
+export const sealedPage = (mainUrl, lang = 'pt') =>
   page({
-    title: 'Projeto selado',
-    heading: 'Projeto selado',
-    message: 'Este projeto está selado. Volte mais tarde.',
+    lang,
+    title: TEXT[lang].sealedTitle,
+    heading: TEXT[lang].sealedTitle,
+    message: TEXT[lang].sealedMessage,
+    back: TEXT[lang].back,
     mainUrl,
     rune: '&#x16DF;',
   })
 
-export const notFoundPage = (mainUrl) =>
+export const notFoundPage = (mainUrl, lang = 'pt') =>
   page({
-    title: 'Página não encontrada',
+    lang,
+    title: TEXT[lang].notFoundTitle,
     heading: '404',
-    message: 'Nada vive neste endereço. Talvez nunca tenha vivido.',
+    message: TEXT[lang].notFoundMessage,
+    back: TEXT[lang].back,
     mainUrl,
     rune: '&#x2620;',
   })

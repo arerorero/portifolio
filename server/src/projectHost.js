@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { config } from './config.js'
 import { buildDir, isInside } from './files.js'
-import { notFoundPage, sealedPage } from './pages.js'
+import { langFromHeader, notFoundPage, sealedPage } from './pages.js'
 import { getProjectBySlug } from './projects.js'
 
 const MIME = {
@@ -73,13 +73,14 @@ const isFile = (file) => {
 /** RF-19, RF-20, RF-08, RF-09: serve o build do projeto identificado pelo subdomínio. */
 export function serveProject(sub, request, reply) {
   const mainUrl = config.mainSiteUrl
+  const lang = langFromHeader(request.headers['accept-language'])
   const project = sub ? getProjectBySlug(sub) : null
 
-  if (!project || project.tipo !== 'site') return sendHtml(reply, 404, notFoundPage(mainUrl))
-  if (project.estado === 'selado') return sendHtml(reply, 200, sealedPage(mainUrl))
+  if (!project || project.tipo !== 'site') return sendHtml(reply, 404, notFoundPage(mainUrl, lang))
+  if (project.estado === 'selado') return sendHtml(reply, 200, sealedPage(mainUrl, lang))
 
   const root = project.build_atual ? buildDir(project.build_atual) : null
-  if (!root || !isFile(path.join(root, 'index.html'))) return sendHtml(reply, 404, notFoundPage(mainUrl))
+  if (!root || !isFile(path.join(root, 'index.html'))) return sendHtml(reply, 404, notFoundPage(mainUrl, lang))
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return reply.code(405).header('allow', 'GET, HEAD').send()
@@ -89,11 +90,11 @@ export function serveProject(sub, request, reply) {
   try {
     pathname = decodeURIComponent(new URL(request.url, 'http://x').pathname)
   } catch {
-    return sendHtml(reply, 404, notFoundPage(mainUrl))
+    return sendHtml(reply, 404, notFoundPage(mainUrl, lang))
   }
 
   const target = path.resolve(root, `.${pathname}`)
-  if (target !== root && !isInside(root, target)) return sendHtml(reply, 404, notFoundPage(mainUrl))
+  if (target !== root && !isInside(root, target)) return sendHtml(reply, 404, notFoundPage(mainUrl, lang))
 
   if (isFile(target)) return sendFile(reply, target)
   const dirIndex = path.join(target, 'index.html')

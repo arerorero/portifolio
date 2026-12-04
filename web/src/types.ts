@@ -12,6 +12,8 @@ export interface ProjectCard {
   slug: string
   titulo: string
   resumo: string
+  titulo_en: string
+  resumo_en: string
   tipo: Tipo
   estado: Estado
   capa: string | null
@@ -28,8 +30,8 @@ export interface ProjectList {
 
 /** Página pública do projeto (GET /api/projects/:slug). */
 export type PublicProject =
-  | (ProjectCard & { descricao: string; galeria: string[] })
-  | { slug: string; titulo: string; estado: 'selado' }
+  | (ProjectCard & { descricao: string; descricao_en: string; galeria: string[] })
+  | { slug: string; titulo: string; titulo_en: string; estado: 'selado' }
 
 /** Projeto completo, como o painel vê. */
 export interface AdminProject {
@@ -38,6 +40,9 @@ export interface AdminProject {
   titulo: string
   resumo: string
   descricao: string
+  titulo_en: string
+  resumo_en: string
+  descricao_en: string
   tipo: Tipo
   estado: Estado
   capa: string | null
@@ -55,6 +60,9 @@ export interface ProjectInput {
   titulo: string
   resumo: string
   descricao: string
+  titulo_en: string
+  resumo_en: string
+  descricao_en: string
   tipo: Tipo
   estado: Estado
   tecnologias: string[]

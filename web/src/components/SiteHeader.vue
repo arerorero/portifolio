@@ -1,15 +1,19 @@
+<script setup lang="ts">
+import logo from '../assets/brand/logo-transparent.svg'
+import { t } from '../i18n'
+import LanguageSwitch from './LanguageSwitch.vue'
+</script>
+
 <template>
   <header class="site-header">
     <div class="container bar">
-      <RouterLink to="/" class="brand" aria-label="Início">
-        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-          <path d="M16 3 27 10v12L16 29 5 22V10z" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.6" />
-          <path d="M16 9v14M11 13l5 4 5-4" stroke="var(--action)" stroke-width="2.2" fill="none" />
-        </svg>
-        <span>Filippo</span>
+      <RouterLink to="/" class="brand" :aria-label="t('nav.home')">
+        <img :src="logo" alt="" width="32" height="32" class="logo" />
+        <span>arerorero</span>
       </RouterLink>
-      <nav>
-        <RouterLink :to="{ path: '/', hash: '#projetos' }" class="nav-link">Projetos</RouterLink>
+      <nav class="nav">
+        <RouterLink :to="{ path: '/', hash: '#projetos' }" class="nav-link">{{ t('nav.projects') }}</RouterLink>
+        <LanguageSwitch />
       </nav>
     </div>
   </header>
@@ -39,6 +43,18 @@
   font-size: 19px;
   letter-spacing: 0.08em;
   text-decoration: none;
+}
+.logo {
+  display: block;
+  transition: transform 0.2s ease;
+}
+.brand:hover .logo {
+  transform: rotate(-8deg) scale(1.06);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 .nav-link {
   text-decoration: none;
