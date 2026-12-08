@@ -9,6 +9,7 @@ Versão 0.5 · decisões fechadas em 07/12/2026 (v0.4: 04/12/2026 · v0.3: 02/12
 
 - Rolagem com encaixe na home: a página "trava" na introdução ou na aba de projetos (RF-25, seção 10.4).
 - Links de contato (GitHub, LinkedIn, e-mail) na introdução e no rodapé (RF-26).
+- Coluna "Status" nas tabelas de requisitos (seções 4 e 5).
 
 ## Mudanças da v0.4
 
@@ -53,7 +54,7 @@ Nenhum projeto pode usar estes slugs: `pippo`, `api`, `www`, `assets`, `uploads`
 ### 3.1 Tipos
 
 | Tipo | Exemplo | Página `/{slug}` | Subdomínio |
-|---|---|---|---|
+|---|---|---|---|---|
 | Site | Calculadora do Stardew Valley | Descrição, imagens e botão "Abrir projeto" | `{slug}.arerorero.com` com o build rodando |
 | Vitrine | Icon theme do The Botas | Descrição, imagens e links opcionais (baixar, GitHub, loja) | Não tem |
 
@@ -72,46 +73,48 @@ A página de selado substitui a 404 nesse caso, porque é mais clara pra quem n�
 
 Must = obrigatório na v1 · Should = entra logo depois · Could = se der tempo.
 
+Status: ✅ Feito (está no código) · 🟡 Parcial · ⏳ Falta. Toda parte que entra no código atualiza o status aqui, no mesmo commit.
+
 ### Site público
 
-| ID | Requisito | Prioridade | Critério de aceite |
-|---|---|---|---|
-| RF-01 | Home com breve introdução sobre o Filippo. | Must | Visível sem rolar, em desktop e no celular. |
-| RF-02 | Aba de projetos com um card por projeto (capa, título, resumo, tecnologias). | Must | Mostra os projetos ativos e os selados. |
-| RF-03 | Contador de projetos estilo jogo, ex.: "5/7 desbloqueados" (ativos / total, contando os selados). | Must | Os números batem com o banco. |
-| RF-04 | Card de projeto selado com visual próprio (escurecido, com selo/runa). | Must | Dá pra distinguir de um ativo sem ler o texto. |
-| RF-05 | Página do projeto em `/{slug}` com estrutura fixa: título, descrição, galeria de imagens, tecnologias e links. | Must | Todos os projetos usam o mesmo layout. |
-| RF-06 | Projeto tipo site: botão "Abrir projeto" leva a `{slug}.arerorero.com`. | Must | O botão só aparece em projeto tipo site e ativo. |
-| RF-07 | Projeto tipo vitrine: links opcionais (baixar, GitHub, loja). | Must | Cada botão só aparece se o link estiver cadastrado. |
-| RF-08 | Página de projeto selado com a mensagem "Este projeto está selado. Volte mais tarde." | Must | Aparece em `/{slug}` e no subdomínio de projeto selado. |
-| RF-09 | Página 404 para slug ou subdomínio inexistente. | Must | Rota inválida mostra a 404 do site. |
-| RF-10 | Easter egg: detectar o Konami code (↑↑↓↓←→←→BA). | Should | O código é detectado e chama uma função vazia. O efeito fica em aberto. |
-| RF-23 | Seletor de idioma PT/EN no cabeçalho do site público. Na primeira visita, segue o idioma do navegador (português → PT, qualquer outro → EN). A escolha manual fica salva no navegador da pessoa. | Must | Trocar o idioma troca todos os textos fixos na hora, sem recarregar. |
-| RF-24 | Conteúdo dos projetos em PT e EN: título, resumo e descrição têm versão em inglês opcional. | Must | Em EN, campo em inglês vazio mostra o texto em português. |
-| RF-25 | Rolagem com encaixe na home: rolar para baixo a partir da introdução para no início da aba de projetos; rolar para cima a partir do topo dos projetos volta para a introdução. | Should | A página nunca para no meio do caminho entre as duas partes. Com muitos projetos, a rolagem dentro da aba continua livre. |
-| RF-26 | Links de contato: GitHub (github.com/arerorero), LinkedIn (linkedin.com/in/filippo-grassano-a904a2249) e e-mail (filippograssano@gmail.com). Na introdução, só os ícones; no rodapé, ícone e nome ("GitHub", "LinkedIn", "Mail Me"; o endereço de e-mail não aparece escrito), junto do "© ano Filippo · arerorero". | Must | Os links abrem o perfil certo e o e-mail abre o programa de e-mail. A lista fica num único lugar no código (`web/src/social.ts`). |
+| ID | Requisito | Prioridade | Critério de aceite | Status |
+|---|---|---|---|---|
+| RF-01 | Home com breve introdução sobre o Filippo. | Must | Visível sem rolar, em desktop e no celular. | ✅ Feito |
+| RF-02 | Aba de projetos com um card por projeto (capa, título, resumo, tecnologias). | Must | Mostra os projetos ativos e os selados. | ✅ Feito |
+| RF-03 | Contador de projetos estilo jogo, ex.: "5/7 desbloqueados" (ativos / total, contando os selados). | Must | Os números batem com o banco. | ✅ Feito |
+| RF-04 | Card de projeto selado com visual próprio (escurecido, com selo/runa). | Must | Dá pra distinguir de um ativo sem ler o texto. | ✅ Feito |
+| RF-05 | Página do projeto em `/{slug}` com estrutura fixa: título, descrição, galeria de imagens, tecnologias e links. | Must | Todos os projetos usam o mesmo layout. | ✅ Feito |
+| RF-06 | Projeto tipo site: botão "Abrir projeto" leva a `{slug}.arerorero.com`. | Must | O botão só aparece em projeto tipo site e ativo. | ✅ Feito |
+| RF-07 | Projeto tipo vitrine: links opcionais (baixar, GitHub, loja). | Must | Cada botão só aparece se o link estiver cadastrado. | ✅ Feito |
+| RF-08 | Página de projeto selado com a mensagem "Este projeto está selado. Volte mais tarde." | Must | Aparece em `/{slug}` e no subdomínio de projeto selado. | ✅ Feito |
+| RF-09 | Página 404 para slug ou subdomínio inexistente. | Must | Rota inválida mostra a 404 do site. | ✅ Feito |
+| RF-10 | Easter egg: detectar o Konami code (↑↑↓↓←→←→BA). | Should | O código é detectado e chama uma função vazia. O efeito fica em aberto. | ⏳ Falta |
+| RF-23 | Seletor de idioma PT/EN no cabeçalho do site público. Na primeira visita, segue o idioma do navegador (português → PT, qualquer outro → EN). A escolha manual fica salva no navegador da pessoa. | Must | Trocar o idioma troca todos os textos fixos na hora, sem recarregar. | ✅ Feito |
+| RF-24 | Conteúdo dos projetos em PT e EN: título, resumo e descrição têm versão em inglês opcional. | Must | Em EN, campo em inglês vazio mostra o texto em português. | ✅ Feito |
+| RF-25 | Rolagem com encaixe na home: rolar para baixo a partir da introdução para no início da aba de projetos; rolar para cima a partir do topo dos projetos volta para a introdução. | Should | A página nunca para no meio do caminho entre as duas partes. Com muitos projetos, a rolagem dentro da aba continua livre. | ✅ Feito |
+| RF-26 | Links de contato: GitHub (github.com/arerorero), LinkedIn (linkedin.com/in/filippo-grassano-a904a2249) e e-mail (filippograssano@gmail.com). Na introdução, só os ícones; no rodapé, ícone e nome ("GitHub", "LinkedIn", "Mail Me"; o endereço de e-mail não aparece escrito), junto do "© ano Filippo · arerorero". | Must | Os links abrem o perfil certo e o e-mail abre o programa de e-mail. A lista fica num único lugar no código (`web/src/social.ts`). | ✅ Feito |
 
 ### Painel `/pippo`
 
-| ID | Requisito | Prioridade | Critério de aceite |
-|---|---|---|---|
-| RF-11 | Login com usuário e senha. | Must | Sem login, qualquer rota do painel redireciona pra tela de login. |
-| RF-12 | Lista de projetos com toggle Ativo/Selado em cada linha. | Must | Mudar o toggle reflete no site na hora. |
-| RF-13 | Criar, editar e excluir projeto. | Must | Excluir pede confirmação. |
-| RF-14 | Escolher o tipo (Site ou Vitrine). O formulário se adapta ao tipo. | Must | O upload de zip só aparece para tipo Site; os links opcionais, para Vitrine. |
-| RF-15 | Validar o slug: formato (minúsculas, números, hífen), único e fora da lista de reservados. | Must | Slug inválido mostra o erro e não salva. |
-| RF-16 | Upload de imagens para capa e galeria. | Must | Aceita PNG, JPG e WebP, com no máximo 5 MB por imagem. |
-| RF-17 | Upload do build (.zip) de projetos tipo site. | Must | Depois do upload, o subdomínio já serve a versão nova. |
-| RF-18 | Guardar o build anterior e ter um botão "Voltar versão". | Could | Um clique restaura o build anterior. |
+| ID | Requisito | Prioridade | Critério de aceite | Status |
+|---|---|---|---|---|
+| RF-11 | Login com usuário e senha. | Must | Sem login, qualquer rota do painel redireciona pra tela de login. | ✅ Feito |
+| RF-12 | Lista de projetos com toggle Ativo/Selado em cada linha. | Must | Mudar o toggle reflete no site na hora. | ✅ Feito |
+| RF-13 | Criar, editar e excluir projeto. | Must | Excluir pede confirmação. | ✅ Feito |
+| RF-14 | Escolher o tipo (Site ou Vitrine). O formulário se adapta ao tipo. | Must | O upload de zip só aparece para tipo Site; os links opcionais, para Vitrine. | ✅ Feito |
+| RF-15 | Validar o slug: formato (minúsculas, números, hífen), único e fora da lista de reservados. | Must | Slug inválido mostra o erro e não salva. | ✅ Feito |
+| RF-16 | Upload de imagens para capa e galeria. | Must | Aceita PNG, JPG e WebP, com no máximo 5 MB por imagem. | ✅ Feito |
+| RF-17 | Upload do build (.zip) de projetos tipo site. | Must | Depois do upload, o subdomínio já serve a versão nova. | ✅ Feito |
+| RF-18 | Guardar o build anterior e ter um botão "Voltar versão". | Could | Um clique restaura o build anterior. | 🟡 Parcial: o servidor já guarda o build anterior; falta o botão e a rota de restaurar |
 
 ### Servidor de projetos
 
-| ID | Requisito | Prioridade | Critério de aceite |
-|---|---|---|---|
-| RF-19 | Identificar o projeto pelo subdomínio (cabeçalho Host) e servir a pasta do build dele. | Must | `stardew.arerorero.com` abre o build do projeto "stardew". |
-| RF-20 | Fallback de SPA: caminho que não é arquivo devolve o `index.html` do build. | Must | Dar F5 numa rota interna de um app Vue não dá 404. |
-| RF-21 | Validar o zip antes de publicar. | Must | Ver as regras na seção 4.1. |
-| RF-22 | Troca atômica: extrair numa pasta temporária e só depois trocar pela versão no ar. | Must | Se o upload falhar no meio, a versão antiga continua no ar. |
+| ID | Requisito | Prioridade | Critério de aceite | Status |
+|---|---|---|---|---|
+| RF-19 | Identificar o projeto pelo subdomínio (cabeçalho Host) e servir a pasta do build dele. | Must | `stardew.arerorero.com` abre o build do projeto "stardew". | ✅ Feito |
+| RF-20 | Fallback de SPA: caminho que não é arquivo devolve o `index.html` do build. | Must | Dar F5 numa rota interna de um app Vue não dá 404. | ✅ Feito |
+| RF-21 | Validar o zip antes de publicar. | Must | Ver as regras na seção 4.1. | ✅ Feito |
+| RF-22 | Troca atômica: extrair numa pasta temporária e só depois trocar pela versão no ar. | Must | Se o upload falhar no meio, a versão antiga continua no ar. | ✅ Feito |
 
 ### 4.1 Regras de validação do zip
 
@@ -129,16 +132,16 @@ Must = obrigatório na v1 · Should = entra logo depois · Could = se der tempo.
 
 ## 5. Segurança e infraestrutura
 
-| ID | Requisito |
-|---|---|
-| RNF-01 | Senha guardada só como hash (bcrypt ou argon2), nunca em texto puro. |
-| RNF-02 | Limite de tentativas de login (rate limit) para barrar força bruta. |
-| RNF-03 | Cookie de sessão criado sem o atributo Domain, com HttpOnly, Secure e SameSite. Assim os subdomínios dos projetos não recebem a sessão do admin. |
-| RNF-04 | Projetos servidos em origem separada (subdomínio): o JavaScript de um projeto não consegue acessar o painel. |
-| RNF-05 | DNS curinga `*.arerorero.com` apontando para o servidor. |
-| RNF-06 | HTTPS com certificado curinga `*.arerorero.com` (Let's Encrypt via validação DNS na Cloudflare). |
-| RNF-07 | Um build quebrado não derruba o portfólio nem os outros projetos. |
-| RNF-08 | Site responsivo (celular e desktop). |
+| ID | Requisito | Status |
+|---|---|---|
+| RNF-01 | Senha guardada só como hash (bcrypt ou argon2), nunca em texto puro. | ✅ Feito |
+| RNF-02 | Limite de tentativas de login (rate limit) para barrar força bruta. | ✅ Feito |
+| RNF-03 | Cookie de sessão criado sem o atributo Domain, com HttpOnly, Secure e SameSite. Assim os subdomínios dos projetos não recebem a sessão do admin. | ✅ Feito |
+| RNF-04 | Projetos servidos em origem separada (subdomínio): o JavaScript de um projeto não consegue acessar o painel. | ✅ Feito |
+| RNF-05 | DNS curinga `*.arerorero.com` apontando para o servidor. | ⏳ Falta: depende do domínio e da VPS |
+| RNF-06 | HTTPS com certificado curinga `*.arerorero.com` (Let's Encrypt via validação DNS na Cloudflare). | ⏳ Falta: depende do domínio e da VPS |
+| RNF-07 | Um build quebrado não derruba o portfólio nem os outros projetos. | ✅ Feito |
+| RNF-08 | Site responsivo (celular e desktop). | ✅ Feito |
 
 ## 6. Modelo de dados
 
