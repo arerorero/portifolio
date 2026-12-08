@@ -30,6 +30,17 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Home: o link "#projetos" para logo abaixo do cabeçalho fixo (60px + 1px de borda).
+   A trava da rolagem (RF-25) fica em composables/useSectionLock.ts. */
+html.home-page {
+  scroll-padding-top: 61px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.home-page {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;

@@ -1,13 +1,23 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { api } from '../api'
 import ProjectCard from '../components/ProjectCard.vue'
 import SiteHeader from '../components/SiteHeader.vue'
+import SocialLinks from '../components/SocialLinks.vue'
+import { useSectionLock } from '../composables/useSectionLock'
 import { t } from '../i18n'
 import type { ProjectList } from '../types'
 
 const list = ref<ProjectList | null>(null)
 const error = ref('')
+
+// RF-25: a rolagem trava na introdução ou no início dos projetos.
+const projectsEl = ref<HTMLElement | null>(null)
+useSectionLock(projectsEl)
+
+// Compensa o cabeçalho fixo no link "#projetos" (regra no <html>, em styles.css).
+onMounted(() => document.documentElement.classList.add('home-page'))
+onUnmounted(() => document.documentElement.classList.remove('home-page'))
 
 onMounted(async () => {
   try {
@@ -30,6 +40,8 @@ onMounted(async () => {
         <p class="intro">{{ t('home.intro') }}</p>
         <div class="actions">
           <a href="#projetos" class="btn">{{ t('home.cta') }}</a>
+          <!-- RF-26: só os ícones na introdução -->
+          <SocialLinks variant="icons" />
         </div>
       </div>
       <a href="#projetos" class="scroll-hint" :aria-label="t('home.scroll')">
@@ -40,7 +52,7 @@ onMounted(async () => {
     </section>
 
     <!-- RF-02, RF-03 -->
-    <section id="projetos" class="projects">
+    <section id="projetos" ref="projectsEl" class="projects">
       <div class="container">
         <div class="projects-head">
           <h2>{{ t('home.projects') }}</h2>
@@ -56,10 +68,15 @@ onMounted(async () => {
           <ProjectCard v-for="project in list.projects" :key="project.slug" :project="project" />
         </div>
       </div>
+
+      <!-- Dentro da seção para continuar alcançável com o encaixe da rolagem -->
+      <footer class="footer container muted">
+        <span>© {{ new Date().getFullYear() }} Filippo · arerorero</span>
+        <!-- RF-26: ícone e nome no rodapé -->
+        <SocialLinks variant="full" />
+      </footer>
     </section>
   </main>
-
-  <footer class="footer container muted">© {{ new Date().getFullYear() }} Filippo · arerorero</footer>
 </template>
 
 <style scoped>
@@ -102,7 +119,8 @@ h1 {
 }
 .actions {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 12px 20px;
   flex-wrap: wrap;
 }
 .scroll-hint {
@@ -124,9 +142,16 @@ h1 {
   }
 }
 
+/* Ocupa pelo menos uma tela: o rodapé fica no fim dela */
 .projects {
-  padding: 64px 0 48px;
-  scroll-margin-top: 60px;
+  min-height: calc(100svh - 61px);
+  display: flex;
+  flex-direction: column;
+  padding-top: 64px;
+}
+.projects > .container:first-child {
+  flex: 1;
+  padding-bottom: 48px;
 }
 .projects-head {
   display: flex;
@@ -168,6 +193,11 @@ h2 {
   border-radius: var(--radius);
 }
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
   padding-top: 24px;
   padding-bottom: 32px;
   font-size: 14px;

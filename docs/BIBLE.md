@@ -1,9 +1,14 @@
 # Portfolio Bible
 
 Site-portfólio do Filippo · arerorero.com
-Versão 0.4 · decisões fechadas em 04/12/2026 (v0.3: 02/12/2026 · v0.2: 27/11/2026)
+Versão 0.5 · decisões fechadas em 07/12/2026 (v0.4: 04/12/2026 · v0.3: 02/12/2026 · v0.2: 27/11/2026)
 
 > **Regra da bíblia:** tudo que está aqui foi decidido. O que ainda não foi decidido fica na seção 9 (Em aberto). Feature nova só entra no código depois de entrar aqui.
+
+## Mudanças da v0.5
+
+- Rolagem com encaixe na home: a página "trava" na introdução ou na aba de projetos (RF-25, seção 10.4).
+- Links de contato (GitHub, LinkedIn, e-mail) na introdução e no rodapé (RF-26).
 
 ## Mudanças da v0.4
 
@@ -83,6 +88,8 @@ Must = obrigatório na v1 · Should = entra logo depois · Could = se der tempo.
 | RF-10 | Easter egg: detectar o Konami code (↑↑↓↓←→←→BA). | Should | O código é detectado e chama uma função vazia. O efeito fica em aberto. |
 | RF-23 | Seletor de idioma PT/EN no cabeçalho do site público. Na primeira visita, segue o idioma do navegador (português → PT, qualquer outro → EN). A escolha manual fica salva no navegador da pessoa. | Must | Trocar o idioma troca todos os textos fixos na hora, sem recarregar. |
 | RF-24 | Conteúdo dos projetos em PT e EN: título, resumo e descrição têm versão em inglês opcional. | Must | Em EN, campo em inglês vazio mostra o texto em português. |
+| RF-25 | Rolagem com encaixe na home: rolar para baixo a partir da introdução para no início da aba de projetos; rolar para cima a partir do topo dos projetos volta para a introdução. | Should | A página nunca para no meio do caminho entre as duas partes. Com muitos projetos, a rolagem dentro da aba continua livre. |
+| RF-26 | Links de contato: GitHub (github.com/arerorero), LinkedIn (linkedin.com/in/filippo-grassano-a904a2249) e e-mail (filippograssano@gmail.com). Na introdução, só os ícones; no rodapé, ícone e nome ("GitHub", "LinkedIn", "Mail Me"; o endereço de e-mail não aparece escrito), junto do "© ano Filippo · arerorero". | Must | Os links abrem o perfil certo e o e-mail abre o programa de e-mail. A lista fica num único lugar no código (`web/src/social.ts`). |
 
 ### Painel `/pippo`
 
@@ -227,6 +234,8 @@ Os subdomínios dos projetos funcionam como `{slug}.localhost:3000`, que resolve
 ### 10.4 Layout da home
 
 Introdução e aba de projetos ficam na mesma página: a introdução ocupa a primeira tela e os projetos vêm logo abaixo.
+
+As duas partes ocupam pelo menos uma tela cada e a rolagem trava no início de cada uma (RF-25), com mouse/trackpad, toque e teclado (`web/src/composables/useSectionLock.ts`). Dentro da aba de projetos a rolagem é livre; subindo, ela para no início dos projetos antes de voltar à introdução. Se a janela for baixa demais para a introdução caber, a trava desliga. O rodapé fica dentro da aba de projetos. Só vale na home; as outras páginas rolam normalmente.
 
 ### 10.5 Idiomas
 

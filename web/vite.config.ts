@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     port: 5173,
+    // Permite abrir o site de dev por um túnel do Cloudflare (ex.: abc-123.trycloudflare.com).
+    allowedHosts: ['.trycloudflare.com'],
     proxy: {
       '/api': 'http://localhost:3000',
       '/uploads': 'http://localhost:3000',
